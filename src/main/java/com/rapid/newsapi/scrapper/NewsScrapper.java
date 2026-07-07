@@ -24,6 +24,7 @@ public class NewsScrapper {
                     .get();
 
             Elements rows = (Elements) doc.select("div.elementor-post__card");
+            System.out.println("Carduri găsite: " + rows.size());
             for(Element row : rows){
                 String link = row.select("a.elementor-post__thumbnail__link").attr("href");
                 String title = row.select("h3.elementor-post__title").text();
