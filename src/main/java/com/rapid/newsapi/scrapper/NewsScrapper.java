@@ -20,8 +20,14 @@ public class NewsScrapper {
         List<News> news = new ArrayList<News>();
         try{
             Document doc = Jsoup.connect("https://www.fcrapid.ro/categorie/stiri/")
-                    .userAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
+                    .userAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
+                    .header("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
+                    .header("Accept-Language", "ro-RO,ro;q=0.9,en;q=0.8")
+                    .header("Connection", "keep-alive")
+                    .followRedirects(true)
+                    .timeout(10000)
                     .get();
+
 
             Elements rows = (Elements) doc.select("div.elementor-post__card");
             System.out.println("Carduri găsite: " + rows.size());
