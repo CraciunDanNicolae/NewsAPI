@@ -29,7 +29,7 @@ public class NewsScrapper {
                     .header("Cache-Control", "max-age=0")
                     .followRedirects(true)
                     .ignoreHttpErrors(true)
-                    .timeout(10000)
+                    .timeout(30000)
                     .get();
 
             System.out.println("Status: " + doc.connection().response().statusCode());
