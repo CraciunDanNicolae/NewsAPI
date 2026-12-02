@@ -28,10 +28,12 @@ public class NewsScrapper {
                     .header("Upgrade-Insecure-Requests", "1")
                     .header("Cache-Control", "max-age=0")
                     .followRedirects(true)
+                    .ignoreHttpErrors(true)
                     .timeout(10000)
                     .get();
 
-
+            System.out.println("Status: " + doc.connection().response().statusCode());
+            System.out.println("Body preview: " + doc.body().text().substring(0, 200));
             Elements rows = (Elements) doc.select("div.elementor-post__card");
             System.out.println("Carduri găsite: " + rows.size());
             for(Element row : rows){
