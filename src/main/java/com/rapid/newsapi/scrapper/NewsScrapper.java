@@ -24,6 +24,9 @@ public class NewsScrapper {
                     .header("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
                     .header("Accept-Language", "ro-RO,ro;q=0.9,en;q=0.8")
                     .header("Connection", "keep-alive")
+                    .header("Referer", "https://www.google.com")
+                    .header("Upgrade-Insecure-Requests", "1")
+                    .header("Cache-Control", "max-age=0")
                     .followRedirects(true)
                     .timeout(10000)
                     .get();
