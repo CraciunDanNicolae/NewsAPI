@@ -47,7 +47,7 @@ public class NewsScrapper {
             return news;
         }
         catch (IOException e){
-            System.out.println("Problema la pachetul de JSOUP");
+            System.out.println("Problema la pachetul de JSOUP: " + e.getMessage());
             return new ArrayList<News>();
         }
 
